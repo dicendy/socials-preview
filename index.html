@@ -461,6 +461,12 @@
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -713,18 +719,13 @@ dev-blog
       &lt;div class=&quot;cropctl&quot;&gt;
         &lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cropToggle&quot;&gt; Показать зону обрезки баннера приглашения&lt;/label&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;crop-wrap&quot; id=&quot;cropWrap&quot;&gt;&lt;h4&gt;Баннер приглашения 1920 × 1080&lt;/h4&gt;
-        &lt;div class=&quot;crop-empty&quot; id=&quot;cropEmpty&quot;&gt;Сначала загрузи «Баннер приглашения», чтобы увидеть, что попадёт в эмбед.&lt;/div&gt;
-        &lt;div class=&quot;crop-box&quot; id=&quot;cropBox&quot; data-asset=&quot;inviteBanner&quot;&gt;
-          &lt;div class=&quot;mask-top&quot;&gt;&lt;/div&gt;
-          &lt;div class=&quot;band&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;На ПК&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;band ph&quot; style=&quot;top:32.25%;height:35.5%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;В телефоне&lt;/span&gt;&lt;/div&gt;
-          &lt;div class=&quot;mask-bot&quot;&gt;&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class=&quot;crop-cap&quot;&gt;На ПК в эмбеде видна центральная полоса ≈43&amp;nbsp;% высоты (карточка 302 × 72), в приложении на телефоне ≈36&amp;nbsp;% (356 × 71).&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Баннер сервера 960 × 540&lt;/h4&gt;&lt;div class=&quot;crop-box sbx&quot; data-asset=&quot;serverBanner&quot;&gt;&lt;div class=&quot;mask-top&quot; style=&quot;height:11.85%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band&quot; style=&quot;top:11.85%;height:76.3%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;На ПК · 960 × 412&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;band ph&quot; style=&quot;top:16.2%;height:67.6%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;В телефоне · 960 × 365&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mask-bot&quot; style=&quot;height:11.85%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;На ПК шапка над каналами 303 × 130: сверху и снизу срезается по 64 px. В приложении на телефоне шапка 368 × 140: срезается по 88 px.&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Аватарка сервера&lt;/h4&gt;&lt;div class=&quot;crop-box avc&quot; data-asset=&quot;serverAvatar&quot;&gt;&lt;div class=&quot;ring&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Показывается кругом, углы квадрата срезаются.&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Фон приглашения 1920 × 1080&lt;/h4&gt;&lt;div class=&quot;crop-box ibg&quot; data-asset=&quot;inviteBackground&quot;&gt;&lt;div class=&quot;ml&quot; style=&quot;width:37.05%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band ph&quot; style=&quot;left:37.05%;width:25.9%;top:0;height:100%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Телефон&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mr&quot; style=&quot;width:37.05%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;На ПК фон виден целиком. В приложении на телефоне окно «Вы были приглашены» лежит на фоне, растянутом на весь экран 440 × 956, и видна только центральная полоса шириной около 500 из 1920 px. Надпись и главное держи в центре.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; id=&quot;cropWrap&quot; data-dev=&quot;pc&quot;&gt;&lt;h4&gt;Баннер приглашения 1920 × 1080&lt;/h4&gt;&lt;div class=&quot;crop-empty&quot; id=&quot;cropEmpty&quot; style=&quot;display:none&quot;&gt;&lt;/div&gt;&lt;div class=&quot;crop-box&quot; id=&quot;cropBox&quot; data-asset=&quot;inviteBanner&quot;&gt;&lt;div class=&quot;mask-top&quot; style=&quot;height:28.67%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band&quot; style=&quot;top:28.67%;height:42.66%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Видно · 1920 × 819&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mask-bot&quot; style=&quot;height:28.67%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Карточка приглашения в эмбеде 302 × 72: видна центральная полоса ≈43&amp;nbsp;% высоты, сверху и снизу срезается по 28,7&amp;nbsp;%.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; data-dev=&quot;ph&quot;&gt;&lt;h4&gt;Баннер приглашения 1920 × 1080&lt;/h4&gt;&lt;div class=&quot;crop-box sbx&quot; data-asset=&quot;inviteBanner&quot;&gt;&lt;div class=&quot;mask-top&quot; style=&quot;height:32.25%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band&quot; style=&quot;top:32.25%;height:35.5%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Видно · 1920 × 683&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mask-bot&quot; style=&quot;height:32.25%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;В приложении на телефоне баннер в эмбеде 356 × 71: видна центральная полоса ≈36&amp;nbsp;% высоты, сверху и снизу срезается по 32&amp;nbsp;%.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; data-dev=&quot;pc&quot;&gt;&lt;h4&gt;Баннер сервера 960 × 540&lt;/h4&gt;&lt;div class=&quot;crop-box sbx&quot; data-asset=&quot;serverBanner&quot;&gt;&lt;div class=&quot;mask-top&quot; style=&quot;height:11.85%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band&quot; style=&quot;top:11.85%;height:76.3%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Видно · 960 × 412&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mask-bot&quot; style=&quot;height:11.85%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Шапка над списком каналов 303 × 130: сверху и снизу срезается по 64 px.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; data-dev=&quot;ph&quot;&gt;&lt;h4&gt;Баннер сервера 960 × 540&lt;/h4&gt;&lt;div class=&quot;crop-box sbx&quot; data-asset=&quot;serverBanner&quot;&gt;&lt;div class=&quot;mask-top&quot; style=&quot;height:16.2%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band&quot; style=&quot;top:16.2%;height:67.6%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Видно · 960 × 365&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mask-bot&quot; style=&quot;height:16.2%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Шапка сервера в приложении 368 × 140: сверху и снизу срезается по 88 px.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Аватарка сервера&lt;/h4&gt;&lt;div class=&quot;crop-box avc&quot; data-asset=&quot;serverAvatar&quot;&gt;&lt;div class=&quot;ring&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; data-dev=&quot;pc&quot;&gt;&lt;h4&gt;Фон приглашения 1920 × 1080&lt;/h4&gt;&lt;div class=&quot;crop-box ibg&quot; data-asset=&quot;inviteBackground&quot;&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;На ПК фон страницы приглашения виден целиком, карточка лежит поверх по центру.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;crop-wrap&quot; data-dev=&quot;ph&quot;&gt;&lt;h4&gt;Фон приглашения 1920 × 1080&lt;/h4&gt;&lt;div class=&quot;crop-box ibg&quot; data-asset=&quot;inviteBackground&quot;&gt;&lt;div class=&quot;ml&quot; style=&quot;width:37.05%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;band ph&quot; style=&quot;left:37.05%;width:25.9%;top:0;height:100%&quot;&gt;&lt;span class=&quot;band-label&quot;&gt;Видно&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;mr&quot; style=&quot;width:37.05%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;В приложении окно «Вы были приглашены» лежит на фоне, растянутом на экран 440 × 956: видна только центральная полоса шириной около 500 из 1920 px. Надпись и главное держи в центре.&lt;/div&gt;&lt;/div&gt;
     &lt;/section&gt;
 
 
@@ -1028,7 +1029,7 @@ dev-blog
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -1038,8 +1039,22 @@ dev-blog
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -1060,7 +1075,7 @@ dev-blog
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
@@ -1379,6 +1394,12 @@ dev-blog
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -1796,7 +1817,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -1806,8 +1827,22 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -1828,7 +1863,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
@@ -2128,6 +2163,12 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -2496,7 +2537,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -2506,8 +2547,22 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -2528,7 +2583,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
@@ -2834,6 +2889,12 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -3012,18 +3073,18 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
       &lt;/div&gt;
       &lt;div class=&quot;cropctl&quot;&gt;&lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; data-crop-toggle=&quot;cropVK&quot;&gt; Показать, какая часть обложки видна&lt;/label&gt;&lt;/div&gt;
       &lt;div class=&quot;crop-wrap&quot; id=&quot;cropVK&quot;&gt;&lt;h4 style=&quot;margin-bottom:12px&quot;&gt;Обложка 1920 × 768&lt;/h4&gt;&lt;div class=&quot;crop-row&quot;&gt;
-        &lt;div&gt;&lt;h4&gt;Компьютер · 912 × 303, прижата к низу&lt;/h4&gt;
+        &lt;div data-dev=&quot;pc&quot;&gt;&lt;h4&gt;Компьютер · 912 × 303, прижата к низу&lt;/h4&gt;
           &lt;div class=&quot;crop-box&quot; data-asset=&quot;cover&quot; style=&quot;aspect-ratio:1920/768&quot;&gt;
             &lt;div class=&quot;m&quot; style=&quot;left:0;right:0;top:0;height:16.9%&quot;&gt;&lt;/div&gt;
             &lt;div class=&quot;band&quot; style=&quot;left:0;right:0;top:16.9%;bottom:0&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;видно 1920 × 638&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div&gt;&lt;h4&gt;Телефон · 412 × 142, по центру&lt;/h4&gt;
+        &lt;div data-dev=&quot;ph&quot;&gt;&lt;h4&gt;Телефон · 412 × 142, по центру&lt;/h4&gt;
           &lt;div class=&quot;crop-box&quot; data-asset=&quot;cover&quot; style=&quot;aspect-ratio:1920/768&quot;&gt;
             &lt;div class=&quot;m&quot; style=&quot;left:0;right:0;top:0;height:6.9%&quot;&gt;&lt;/div&gt;
             &lt;div class=&quot;m&quot; style=&quot;left:0;right:0;bottom:0;height:6.9%&quot;&gt;&lt;/div&gt;
             &lt;div class=&quot;band&quot; style=&quot;left:0;right:0;top:6.9%;bottom:6.9%&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;видно 1920 × 662&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;crop-empty&quot;&gt;Загрузи обложку, чтобы увидеть обрезку&lt;/div&gt;
-        &lt;div class=&quot;crop-cap&quot;&gt;Для обложки 1920 × 768 на компьютере срезаются верхние 16,9 % (130 px), в телефоне по 6,9 % (53 px) сверху и снизу. Важное держи в полосе от 130 до 715 px по высоте, левый нижний угол на ПК закрывает аватар.&lt;/div&gt;
+        &lt;div class=&quot;crop-cap&quot; data-dev=&quot;pc&quot;&gt;На компьютере у обложки 1920 × 768 срезаются верхние 16,9 % (130 px), левый нижний угол закрывает аватар.&lt;/div&gt;&lt;div class=&quot;crop-cap&quot; data-dev=&quot;ph&quot;&gt;В телефоне срезается по 6,9 % (53 px) сверху и снизу.&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Чтобы важное было видно везде, держи его в полосе от 130 до 715 px по высоте.&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Аватар&lt;/h4&gt;
         &lt;div class=&quot;crop-box avc&quot; data-asset=&quot;avatar&quot; style=&quot;aspect-ratio:1&quot;&gt;&lt;div class=&quot;ring&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -3236,7 +3297,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -3246,8 +3307,22 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -3268,7 +3343,7 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
@@ -3541,6 +3616,12 @@ GRIM REAPER И GHOST — НОВЫЕ СКИНЫ
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -3693,7 +3774,7 @@ YOU
       &lt;div class=&quot;crop-wrap&quot; id=&quot;cropIG&quot;&gt;&lt;h4&gt;Первая публикация в сетке&lt;/h4&gt;
         &lt;div class=&quot;acrop&quot; data-src=&quot;post0&quot; data-ratio=&quot;0.75&quot; data-def=&quot;1080x1350&quot;&gt;&lt;/div&gt;
         &lt;div class=&quot;crop-empty&quot;&gt;Загрузи публикации, чтобы увидеть обрезку&lt;/div&gt;
-        &lt;div class=&quot;crop-cap&quot;&gt;Плитка профиля теперь 3 : 4 (310,7 × 414,2 на ПК, 136,3 × 181,8 в телефоне). Пост 1080 × 1440 виден целиком, у 1080 × 1350 (4 : 5) срезаются бока по 6,25 %, у квадрата 1080 × 1080 по 12,5 %.&lt;/div&gt;
+        &lt;div class=&quot;crop-cap&quot; data-dev=&quot;pc&quot;&gt;Плитка профиля на ПК 310,7 × 414,2 (3 : 4).&lt;/div&gt;&lt;div class=&quot;crop-cap&quot; data-dev=&quot;ph&quot;&gt;Плитка профиля в телефоне 136,3 × 181,8 (3 : 4).&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;Пост 1080 × 1440 виден целиком, у 1080 × 1350 (4 : 5) срезаются бока по 6,25 %, у квадрата 1080 × 1080 по 12,5 %.&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Аватар&lt;/h4&gt;
         &lt;div class=&quot;crop-box avc&quot; data-asset=&quot;avatar&quot; style=&quot;aspect-ratio:1&quot;&gt;&lt;div class=&quot;ring&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -3898,7 +3979,7 @@ YOU
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -3908,8 +3989,22 @@ YOU
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -3930,7 +4025,7 @@ YOU
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
@@ -4224,6 +4319,12 @@ YOU
   .sv-crop-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:14px 12px 12px 18px;background:var(--ui-bg);border-bottom:1px solid var(--line);font:700 15px/1 var(--ui);color:#fff}
   .sv-crop .crop-wrap{display:block!important;margin:0}
   .sv-crop .crop-wrap+.crop-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .sv-crop .crop-wrap.fv{margin-top:0;padding-top:0;border-top:0}
+  .sv-crop-h.wd{flex-wrap:wrap;row-gap:12px}
+  .sv-crop-h .sv-tabs{flex:1 0 100%;margin:0}
+  .sv-tabs button svg{width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+  .sv-crop[data-mode=pc] [data-dev=ph],.sv-crop[data-mode=ph] [data-dev=pc]{display:none!important}
+  .sv-crop[data-mode] .crop-row{display:block}
   .sv-x{width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--ui-mu);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .sv-x:hover{background:rgba(255,255,255,.07);color:#fff}
 
@@ -4402,7 +4503,7 @@ TikTok Premium 🔓
       &lt;div class=&quot;crop-wrap&quot; id=&quot;cropTT&quot;&gt;&lt;h4&gt;Первая обложка в сетке&lt;/h4&gt;
         &lt;div class=&quot;acrop&quot; data-src=&quot;vid0&quot; data-ratio=&quot;0.754&quot; data-def=&quot;1080x1920&quot;&gt;&lt;/div&gt;
         &lt;div class=&quot;crop-empty&quot;&gt;Загрузи обложки, чтобы увидеть обрезку&lt;/div&gt;
-        &lt;div class=&quot;crop-cap&quot;&gt;Плитка в сетке 202,7 × 268,8 на ПК и 136,7 × 181,9 в телефоне (≈ 3 : 4). У вертикальной обложки 1080 × 1920 видна средняя часть 1080 × 1432: срезается по 12,7 % сверху и снизу, там же лежат плашки «Закреплено» и счётчик просмотров.&lt;/div&gt;
+        &lt;div class=&quot;crop-cap&quot; data-dev=&quot;pc&quot;&gt;Плитка в сетке на ПК 202,7 × 268,8 (≈ 3 : 4).&lt;/div&gt;&lt;div class=&quot;crop-cap&quot; data-dev=&quot;ph&quot;&gt;Плитка в сетке в телефоне 136,7 × 181,9 (≈ 3 : 4).&lt;/div&gt;&lt;div class=&quot;crop-cap&quot;&gt;У вертикальной обложки 1080 × 1920 видна средняя часть 1080 × 1432: срезается по 12,7 % сверху и снизу, там же лежат плашки «Закреплено» и счётчик просмотров.&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;crop-wrap&quot;&gt;&lt;h4&gt;Аватар&lt;/h4&gt;
         &lt;div class=&quot;crop-box avc&quot; data-asset=&quot;avatar&quot; style=&quot;aspect-ratio:1&quot;&gt;&lt;div class=&quot;ring&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -4602,7 +4703,7 @@ window.__extra=function(){var c=document.querySelector(&#x27;[data-bind=&quot;sh
     var mobile=/телефон|мобил/i.test(label)||!!sec.querySelector(&#x27;.frame.phone,.dphone&#x27;);
     var b=D.createElement(&#x27;button&#x27;);b.className=&#x27;sv-chip&#x27;;b.innerHTML=(mobile?IC_P:IC_D)+&#x27;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&#x27;;b.title=label;
     b.onclick=function(){go(i);};views.appendChild(b);
-    return {sec:sec,body:body,btn:b,sub:sub};
+    return {sec:sec,body:body,btn:b,sub:sub,mob:mobile};
   });
 
   var cur=0,card=null;
@@ -4612,8 +4713,22 @@ window.__extra=function(){var c=document.querySelector(&#x27;[data-bind=&quot;sh
     WR.forEach(function(w){card.appendChild(w);});
     B.appendChild(card);
     card.querySelector(&#x27;.sv-x&#x27;).onclick=function(){setCrop(false);};
+    if(card.querySelector(&#x27;[data-dev]&#x27;)){
+      var hd=card.querySelector(&#x27;.sv-crop-h&#x27;);hd.classList.add(&#x27;wd&#x27;);
+      var sg=D.createElement(&#x27;div&#x27;);sg.className=&#x27;sv-tabs&#x27;;
+      sg.innerHTML=&#x27;&lt;button data-m=&quot;pc&quot;&gt;&#x27;+IC_D+&#x27;Компьютер&lt;/button&gt;&lt;button data-m=&quot;ph&quot;&gt;&#x27;+IC_P+&#x27;Телефон&lt;/button&gt;&#x27;;
+      hd.appendChild(sg);
+      [].slice.call(sg.children).forEach(function(b){b.onclick=function(){cmode(b.getAttribute(&#x27;data-m&#x27;));};});
+    }
   }
   V.forEach(function(v){v.card=card;});
+  function cmode(m){
+    if(!card||!card.querySelector(&#x27;.sv-crop-h .sv-tabs&#x27;))return;
+    card.setAttribute(&#x27;data-mode&#x27;,m);
+    [].slice.call(card.querySelectorAll(&#x27;.sv-crop-h .sv-tabs button&#x27;)).forEach(function(b){b.classList.toggle(&#x27;on&#x27;,b.getAttribute(&#x27;data-m&#x27;)===m);});
+    card.scrollTop=0;
+    var f=0;[].slice.call(card.querySelectorAll(&#x27;.crop-wrap&#x27;)).forEach(function(w){w.classList.remove(&#x27;fv&#x27;);if(!f&amp;&amp;getComputedStyle(w).display!==&#x27;none&#x27;){w.classList.add(&#x27;fv&#x27;);f=1;}});
+  }
   function setCrop(on){
     if(!card)return;
     card.classList.toggle(&#x27;show&#x27;,on);B.classList.toggle(&#x27;sv-cropon&#x27;,on);cropBtn.classList.toggle(&#x27;on&#x27;,on);
@@ -4634,7 +4749,7 @@ window.__extra=function(){var c=document.querySelector(&#x27;[data-bind=&quot;sh
   function go(i){
     cur=Math.max(0,Math.min(V.length-1,i|0));
     V.forEach(function(v,j){var on=j===cur;v.sec.classList.toggle(&#x27;sv-on&#x27;,on);v.btn.classList.toggle(&#x27;on&#x27;,on);});
-    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;
+    var v=V[cur];cap.textContent=v.sub;cropBtn.hidden=!card;cmode(v.mob?&#x27;ph&#x27;:&#x27;pc&#x27;);
     put(&#x27;v&#x27;,cur);fit();
   }
 
